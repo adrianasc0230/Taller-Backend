@@ -74,7 +74,7 @@ describe('PRUEBA UNITARIA AGROANIMA: funciones.js', () => {
         );
     });
 
-    // Prueba 5 validarToken (token inválido o vencido)
+    // Prueba 5 validarToken 
     test('validarToken debe rechazar si jwt.verify devuelve error', async () => {
         // ARRANGE
         const simulatedError = new Error('jwt expired');
