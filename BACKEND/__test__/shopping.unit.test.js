@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, jest, test } from '@jest/globals';
 
-// 1. funciones.js (token)
+
 const mockValidarToken = jest.fn();
 const mockGenerarToken = jest.fn();
 jest.unstable_mockModule('../src/ayudas/funciones.js', () => ({
