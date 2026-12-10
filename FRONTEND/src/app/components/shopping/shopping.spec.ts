@@ -38,23 +38,24 @@ describe('Shopping', () => {
     expect(component).toBeTruthy();
   });
 
-  // Prueba 2: cargar y clasificar productos por categoría (GET)
-  it('debería cargar los productos y clasificarlos por categoría (GET)', () => {
+  // Prueba 2: cargar, clasificar productos y renderizar el HTML (GET)
+  it('debería cargar los productos, clasificarlos por categoría y renderizarlos (GET)', () => {
     // ARRANGE
     const mockRespuesta = {
       message: 'Productos encontrados exitosamente',
       data: [
-        { _id: '1', product: 'Tractor', category: 'Equipos Agrícolas' },
-        { _id: '2', product: 'Concentrado', category: 'Nutrición Animal' },
-        { _id: '3', product: 'Vitamina', category: 'Salud y Bienestar' },
-        { _id: '4', product: 'Semilla Maíz', category: 'Semillas y Fertilizantes' },
+        { _id: '1', product: 'Tractor', category: 'Equipos Agrícolas', description: 'Desc', price: 100, rating: 5, numberOfReviews: 1, images: '', stock: 5 },
+        { _id: '2', product: 'Concentrado', category: 'Nutrición Animal', description: 'Desc', price: 200, rating: 4, numberOfReviews: 2, images: '', stock: 10 },
+        { _id: '3', product: 'Vitamina', category: 'Salud y Bienestar', description: 'Desc', price: 300, rating: 5, numberOfReviews: 3, images: '', stock: 15 },
+        { _id: '4', product: 'Semilla Maíz', category: 'Semillas y Fertilizantes', description: 'Desc', price: 400, rating: 5, numberOfReviews: 4, images: '', stock: 20 },
       ],
     };
 
     // ACT
-    component.ngOnInit();
+    fixture.detectChanges(); // Ejecuta ngOnInit() -> loadSections()
     const req = httpMock.expectOne(API_URL);
     req.flush(mockRespuesta);
+    fixture.detectChanges(); // Renderiza las tarjetas en shopping.html
 
     // ASSERT
     expect(req.request.method).toBe('GET');
