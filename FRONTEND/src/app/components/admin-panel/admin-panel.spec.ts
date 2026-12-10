@@ -1,15 +1,10 @@
-import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { vi } from 'vitest';
 import { of, throwError } from 'rxjs';
 import { AdminPanel } from './admin-panel';
-import { CrudProducts } from './crud-products/crud-products';
 import { UserService } from '../../services/user-service';
-
-// Doble vacío del componente hijo: mismo selector, sin lógica
-@Component({ selector: 'app-crud-products', template: '' })
-class CrudProductsStub {}
+import { ProductsService } from '../../services/products-service';
 
 // Arma un token con el formato cabecera.payload.firma (la firma es de relleno)
 function crearToken(payload: object): string {
@@ -27,6 +22,7 @@ describe('AdminPanel', () => {
 
   const IMAGEN_DEFECTO = 'http://localhost:3002/image/users/logindefault.png';
   const mockUserService = { getUserById: vi.fn() };
+  const mockProductsService = { getAll: vi.fn(() => of([])) };
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -40,14 +36,9 @@ describe('AdminPanel', () => {
       providers: [
         provideRouter([]),
         { provide: UserService, useValue: mockUserService },
+        { provide: ProductsService, useValue: mockProductsService },
       ],
-    })
-      // se cambia el hijo real por el doble vacío: AdminPanel se prueba aislado
-      .overrideComponent(AdminPanel, {
-        remove: { imports: [CrudProducts] },
-        add: { imports: [CrudProductsStub] },
-      })
-      .compileComponents();
+    }).compileComponents();
 
     fixture = TestBed.createComponent(AdminPanel);
     component = fixture.componentInstance;
@@ -72,7 +63,7 @@ describe('AdminPanel', () => {
   });
 
   // Prueba 2: token con name e image, sin id
-  it('debería mostrar el nombre y la imagen del token si no trae id', () => {
+  it('debería usar el nombre y la imagen del token si no trae id', () => {
     // ARRANGE
     localStorage.setItem(
       'token',
